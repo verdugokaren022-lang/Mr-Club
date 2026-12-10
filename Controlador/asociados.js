@@ -13,6 +13,7 @@ formulario.addEventListener('submit', async function (event) {
 
     if(asociado.contraseña !== asociado.confirmarContraseña) {
         document.getElementById('mensajeRegistro').textContent = "Las contraseñas no coinciden.";
+        return;
     }
     
     delete asociado.confirmarContraseña; // Elimina el campo de confirmación de contraseña antes de enviarlo al servidor
@@ -20,18 +21,18 @@ formulario.addEventListener('submit', async function (event) {
     botonGuardar.disabled = true;// Deshabilitar el botón mientras se procesa la solicitud
 
     try {
-        const respuesta = await fetch(formulario.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(asociado) });
-
+        const respuesta = await fetch(formulario.getAttribute('action'), {method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(asociado) });
+  
         // Pasar la respuesta a JSON a un objeto de JavaScript
         const resultado = await respuesta.json();
+
         document.getElementById('mensajeRegistro').textContent = "Guardando...";
-
         document.getElementById('mensajeRegistro').dataset.tipo = '';
-
         document.getElementById('mensajeRegistro').textContent = resultado.mensaje;
 
         if (respuesta.ok && resultado.success) {
             formulario.reset();  //  Limpiar el formulario si la solicitud fue exitosa
+            if (typeof cargarAsociados === 'function') cargarAsociados(); // NUEVO: refresca la tabla
         }
     } catch (error) {
         console.error('Error al enviar el formulario:', error);

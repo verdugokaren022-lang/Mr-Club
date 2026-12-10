@@ -5,13 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro de Préstamos - Club Acerías</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
@@ -20,47 +24,42 @@
             padding: 2rem 1rem;
         }
 
-        .Contenedor-Formulario {
+        .Contenedor-Formulario,
+        .card-panel {
             max-width: 950px;
-            margin: 0 auto;
+            margin: 0 auto 1.5rem auto;
             background: #ffffff;
             padding: 2rem;
             border-radius: 10px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
         }
 
-        .Contenedor-Formulario h2 {
+        .card-panel h2 {
             color: #1f2937;
             margin-bottom: 1.2rem;
-            font-size: 1.4rem;
+            font-size: 1.3rem;
         }
 
-        #FormularioPrestamo {
+        .form-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 1.2rem;
         }
 
-        .grupo-input {
+        .form-group {
             display: flex;
             flex-direction: column;
             gap: 0.4rem;
         }
 
-        .grupo-input:has(textarea),
-        #FormularioPrestamo .grupo-botones {
-            grid-column: 1 / -1;
-        }
-
-        .grupo-input label {
+        .form-group label {
             font-weight: 600;
             font-size: 0.9rem;
             color: #4b5563;
         }
 
-        .grupo-input input,
-        .grupo-input select,
-        .grupo-input textarea {
+        .form-group input,
+        .form-group select {
             padding: 0.65rem 0.8rem;
             border: 1px solid #d1d5db;
             border-radius: 6px;
@@ -68,73 +67,55 @@
             width: 100%;
         }
 
-        .grupo-input input:focus,
-        .grupo-input select:focus,
-        .grupo-input textarea:focus {
+        .form-group input:focus,
+        .form-group select:focus {
             outline: none;
             border-color: #2563eb;
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
         }
 
-        .grupo-botones {
-            display: flex;
-            gap: 1rem;
-            margin-top: 0.5rem;
+        .preview-box,
+        .form-actions {
+            grid-column: 1 / -1;
         }
 
-        .grupo-botones button {
+        .preview-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
             padding: 0.65rem 1.2rem;
             border: none;
             border-radius: 6px;
             font-weight: 600;
             cursor: pointer;
             font-size: 0.95rem;
-            transition: background-color 0.2s;
-        }
-
-        .grupo-botones button[type="submit"] {
             background-color: #2563eb;
             color: #ffffff;
         }
 
-        .grupo-botones button[type="submit"]:hover {
+        .btn-primary:hover {
             background-color: #1d4ed8;
         }
 
-        .grupo-botones button[type="reset"],
-        .grupo-botones button[type="button"] {
-            background-color: #e5e7eb;
-            color: #374151;
-        }
-
-        .grupo-botones button[type="reset"]:hover,
-        .grupo-botones button[type="button"]:hover {
-            background-color: #d1d5db;
-        }
-
-        #mensajePrestamo {
-            margin-top: 1rem;
-            font-weight: 600;
-        }
-
-        hr {
-            border: none;
-            border-top: 1px solid #e5e7eb;
-            margin: 2rem 0;
-        }
-
-        .tabla-contenedor {
+        .table-responsive {
             overflow-x: auto;
-            margin-bottom: 1.5rem;
         }
 
-        .tabla-contenedor table {
+        .data-table {
             width: 100%;
             border-collapse: collapse;
             text-align: left;
         }
 
-        .tabla-contenedor th {
+        .data-table th {
             background-color: #f8fafc;
             color: #475569;
             font-weight: 600;
@@ -142,103 +123,161 @@
             border-bottom: 2px solid #e2e8f0;
         }
 
-        .tabla-contenedor td {
+        .data-table td {
             padding: 0.85rem;
             border-bottom: 1px solid #e2e8f0;
         }
 
-        .tabla-contenedor tbody tr:hover {
+        .data-table tbody tr:hover {
             background-color: #f1f5f9;
+        }
+
+        .sin-datos {
+            text-align: center;
+            color: #64748b;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-activo {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .badge-pagado {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .acciones-solicitud {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-aprobar,
+        .btn-rechazar {
+            border: none;
+            border-radius: 6px;
+            padding: 0.4rem 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .btn-aprobar {
+            background: #16a34a;
+            color: #fff;
+        }
+
+        .btn-rechazar {
+            background: #dc2626;
+            color: #fff;
         }
     </style>
 </head>
 
 <body>
 
-    <div class="Contenedor-Formulario">
-
-        <h2>Registro de Prestamos</h2>
-
-        <form id="FormularioPrestamo">
-
-           <div class="grupo-input">
-    <label for="Asociado">Seleccionar asociado:</label>
-    <select id="Asociado" required> 
-    <option value="">Seleccione un asociado</option>
-</select>
-</div>
-
-            <div class="grupo-input">
-                <label for="ValorPrestamo">Valor del préstamo:</label>
-                <input type="number" id="ValorPrestamo"
-                    min="1" max="80000000" required
-                    placeholder="Ejemplo: 5000000">
-            </div>
-
-            <div class="grupo-input">
-                <label for="FechaPrestamo">Fecha del préstamo:</label>
-                <input type="date" id="FechaPrestamo" required>
-            </div>
-
-            <div class="grupo-input">
-                <label for="Interes">Interés mensual (%):</label>
-                <input type="number" id="Interes"
-                    min="0" max="100" step="0.01" required
-                    placeholder="Ejemplo: 2">
-            </div>
-
-            <div class="grupo-input">
-                <label for="Cuotas">Número de cuotas:</label>
-                <input type="number" id="Cuotas"
-                    min="1" required
-                    placeholder="Ejemplo: 12">
-            </div>
-
-            <div class="grupo-input">
-                <label for="Observaciones">Observaciones:</label>
-                <textarea id="Observaciones" rows="3"
-                    placeholder="Información adicional del préstamo"></textarea>
-            </div>
-
-            <div class="grupo-botones">
-                <button type="submit">Guardar préstamo</button>
-                <button type="reset">Limpiar</button>
-            </div>
-
-        </form>
-
-        <p id="mensajePrestamo"></p>
-        <hr>
-
-        <h2>Prestamos registrados</h2>
-        <div class="tabla-contenedor">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Código</th>
-                        <th>Asociado</th>
-                        <th>Valor</th>
-                        <th>Fecha</th>
-                        <th>Cuotas</th>
-                        <th>Saldo pendiente</th>
-                        <th>Estado</th>
-                    </tr>
-                </thead>
-
-                <tbody id="tablaPrestamos"></tbody>
-            </table>
+    <header class="header-bar">
+        <h1>CLUB ACERIAS - Registro de Préstamos</h1>
+        <div class="header-user">
+            <span>admin</span>
+            <a href="dashboard.html" class="btn-cerrar-sesion">
+                <i class="fa-solid fa-right-from-bracket"></i> Volver al Panel
+            </a>
         </div>
+    </header>
 
-        <div class="grupo-botones">
-            <button type="button"
-                onclick="window.location.href='dashboaard.html'">
-                Volver al panel
-            </button>
-        </div>
+    <main class="container">
+        <!-- Registrar Préstamo -->
+        <section class="card-panel" aria-label="Registrar Préstamo">
+            <h2><i class="fa-solid fa-hand-holding-dollar"></i> Registrar Préstamo</h2>
+            <form id="formPrestamo" class="form-grid">
+                <div class="form-group">
+                    <label for="selectAsociado">Asociado</label>
+                    <select id="selectAsociado" required>
+                        <option value="">Seleccione un asociado...</option>
+                    </select>
+                </div>
 
-    </div>
+                <div class="form-group">
+                    <label for="valorPrestamo">Valor Préstamo ($)</label>
+                    <input type="number" id="valorPrestamo" max="80000000" step="1000" placeholder="Ej. 500000" required>
+                </div>
 
-    <script src="../Controlador/prestamos.js"></script>
+                <div class="form-group">
+                    <label for="numeroCuotas">Plazo en Meses (Cuotas)</label>
+                    <input type="number" id="numeroCuotas" min="1" max="48" placeholder="Ej. 12" required>
+                </div>
 
+                <div class="form-group">
+                    <label for="tasaInteres">Tasa de Interés Mensual (%)</label>
+                    <input type="number" id="tasaInteres" step="0.01" min="0" value="1.5" required>
+                </div>
+
+                <div class="preview-box" id="previewPrestamo">
+                    <span>Cuota estimada: <strong id="prevCuota">$ 0</strong></span>
+                    <span>Total estimado a pagar: <strong id="prevTotal">$ 0</strong></span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">
+                        <i class="fa-solid fa-check"></i> Aprobar Préstamo
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Solicitudes de préstamo enviadas por los asociados -->
+        <section class="card-panel" aria-label="Solicitudes de Préstamo">
+            <h2><i class="fa-solid fa-inbox"></i> Solicitudes de Préstamo</h2>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Asociado</th>
+                            <th>Monto</th>
+                            <th>Plazo</th>
+                            <th>Tasa</th>
+                            <th>Cuota Est.</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaSolicitudes"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Historial / Seguimiento de Pagos -->
+        <section class="card-panel" aria-label="Seguimiento de Préstamos">
+            <h2><i class="fa-solid fa-file-invoice-dollar"></i> Seguimiento de Préstamos</h2>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Asociado</th>
+                            <th>Monto Original</th>
+                            <th>Cuota Mensual</th>
+                            <th>Saldo Pendiente</th>
+                            <th>Cuotas</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaPrestamos"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="../Controlador/prestamos.js?v=7"></script>
 </body>
+
 </html>
