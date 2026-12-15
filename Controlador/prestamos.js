@@ -259,7 +259,14 @@ async function cargarSolicitudes() {
         const resultado = await solicitarApi("../Modelo/gestionarSolicitudes.php?accion=listar");
         mostrarSolicitudes(resultado.solicitudes);
     } catch (error) {
-        // Si aún no existe gestionarSolicitudes.php en tu proyecto, no bloquea el resto de la vista
+        listaSolicitudes.replaceChildren();
+        const fila = document.createElement("tr");
+        const celda = document.createElement("td");
+        celda.colSpan = 7;
+        celda.className = "sin-datos";
+        celda.textContent = error.message || "No se pudieron cargar las solicitudes.";
+        fila.append(celda);
+        listaSolicitudes.append(fila);
         console.warn("Solicitudes no disponibles:", error.message);
     }
 }
@@ -345,6 +352,9 @@ if (formPrestamo) {
 }
 
 // Inicialización al abrir la página
-cargarAsociados();
-cargarPrestamos();
-cargarSolicitudes();
+document.addEventListener("DOMContentLoaded", () => {
+    actualizarVistaPrevia();
+    cargarAsociados();
+    cargarPrestamos();
+    cargarSolicitudes();
+});

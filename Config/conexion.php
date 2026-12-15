@@ -2,7 +2,7 @@
 
 class Conexion {
     private $host = "localhost";
-    private $baseDatos = "mr_club";
+    private $baseDatos = "mr_club1";
     private $user = "root";
     private $password = "";
 

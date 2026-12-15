@@ -11,7 +11,7 @@ try {
         http_response_code(401);
         throw new Exception("Inicia sesión para continuar");
     }
-    if ($_SESSION["rol"] !== "admin") {
+    if (strtolower((string) $_SESSION["rol"]) !== "admin") {
         http_response_code(403);
         throw new Exception("No tienes permisos para ver esta lista");
     }
@@ -19,7 +19,7 @@ try {
     $conexionDB = new Conexion();
     $conexion = $conexionDB->conectar();
 
-    $sql = "SELECT idAsociado, documento, nombres, apellidos
+    $sql = "SELECT *
             FROM asociados
             ORDER BY nombres ASC, apellidos ASC";
     $consulta = $conexion->prepare($sql);

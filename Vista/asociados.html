@@ -1,84 +1,512 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <title>CLUB ACERIAS - Registro de Asociados</title>
-    <style>
-        .header-mr {
-            background-color: #be21a9;
-            border-bottom: 1px solid #e41a97;
-            padding: 20px 3px;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLUB ACERIAS - Gestión de Asociados</title>
+  <style>
+    :root {
+      --morado: #6a1b9a;
+      --morado-oscuro: #4a148c;
+      --fucsia: #d81b60;
+      --fucsia-claro: #fce4ec;
+      --lila-suave: #f8f3fc;
+      --texto: #23192d;
+      --muted: #6c5b7b;
+      --borde: #e5d4f0;
+      --blanco: #ffffff;
+      --sombra: 0 10px 28px rgba(74, 20, 140, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #faf5fd 0%, #f3e8fa 100%);
+      color: var(--texto);
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, var(--morado-oscuro), var(--morado), var(--fucsia));
+      color: var(--blanco);
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 4px 16px rgba(74, 20, 140, 0.2);
+    }
+
+    .topbar h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-volver {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--blanco);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 9px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-volver:hover {
+      background: var(--blanco);
+      color: var(--morado-oscuro);
+    }
+
+    .contenedor {
+      max-width: 1120px;
+      margin: 28px auto;
+      padding: 0 20px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-top: 4px solid var(--fucsia);
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: var(--sombra);
+    }
+
+    .card-titulo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .card-titulo h2 {
+      font-size: 1.2rem;
+      color: var(--morado-oscuro);
+      font-weight: 700;
+    }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .campo.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--morado-oscuro);
+    }
+
+    input,
+    select {
+      padding: 11px 14px;
+      border: 1.5px solid var(--borde);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: var(--texto);
+      background: var(--lila-suave);
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      background: var(--blanco);
+      border-color: var(--fucsia);
+      box-shadow: 0 0 0 3px rgba(216, 27, 96, 0.14);
+    }
+
+    .acciones-form {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secundario {
+      background: #f3e5f5;
+      color: var(--morado-oscuro);
+      border: 1px solid var(--borde);
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primario {
+      background: linear-gradient(135deg, var(--morado), var(--fucsia));
+      color: var(--blanco);
+      border: none;
+      padding: 11px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(216, 27, 96, 0.25);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-primario:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    .barra-filtro {
+      display: grid;
+      grid-template-columns: 1fr 220px auto;
+      gap: 12px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .barra-filtro {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contador-pill {
+      background: var(--fucsia-claro);
+      color: var(--fucsia);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tabla-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--borde);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    thead {
+      background: linear-gradient(90deg, var(--morado-oscuro), var(--morado));
+      color: var(--blanco);
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 0.9rem;
+      border-bottom: 1px solid #f0e4f7;
+    }
+
+    tbody tr:hover {
+      background: #fdf6ff;
+    }
+
+    .badge-genero {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: #f3e5f5;
+      color: var(--morado-oscuro);
+    }
+
+    .mensaje-estado {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .ok {
+      color: #1b5e20;
+    }
+
+    .error {
+      color: #b71c1c;
+    }
+
+    .vacio {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px;
+    }
+  </style>
 </head>
+<body>
+  <header class="topbar">
+    <h1>CLUB ACERIAS — Gestión de Asociados</h1>
+    <a href="dashboard.html" class="btn-volver">← Volver al Panel</a>
+  </header>
 
-<body class="bg-light">
+  <main class="contenedor">
+    <section class="card">
+      <div class="card-titulo">
+        <h2>Registrar Nuevo Asociado</h2>
+      </div>
 
-    <div class="header-mr d-flex justify-content-between align-items-center px-4 text-white">
-        <h3>CLUB ACERIAS - Gestión de Asociados</h3>
-        <a href="dashboard.html" class="btn btn-light btn-sm">
-            <i class="bi bi-arrow-left"></i> Volver al Panel
-        </a>
-    </div>
+      <form id="formAsociado">
+        <div class="grid-form">
+          <div class="campo">
+            <label for="documento">Documento (Cédula)</label>
+            <input type="text" id="documento" name="documento" placeholder="Número de documento" required />
+          </div>
 
-    <div class="container py-5">
-        <div class="row justify-content-center">
-            <div class="col-md-8">
-                <div class="card shadow p-4">
-                    <h4 class="text-primary mb-4"><i class="bi bi-person-plus"></i> Registrar Nuevo Asociado</h4>
-                    
-                    <form>
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label for="documento" class="form-label">Documento (Cédula)</label>
-                                <input type="text" class="form-control" id="documento" required placeholder="Número de documento">
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label for="nombres" class="form-label">Nombres</label>
-                                <input type="text" class="form-control" id="nombres" required placeholder="Nombres completos">
-                            </div>
-                        </div>
+          <div class="campo">
+            <label for="nombres">Nombres</label>
+            <input type="text" id="nombres" name="nombres" placeholder="Nombres completos" required />
+          </div>
 
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label for="apellidos" class="form-label">Apellidos</label>
-                                <input type="text" class="form-control" id="apellidos" required placeholder="Apellidos completos">
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label for="fechaNacimiento" class="form-label">Fecha de Nacimiento</label>
-                                <input type="date" class="form-control" id="fechaNacimiento" required>
-                            </div>
-                        </div>
+          <div class="campo">
+            <label for="apellidos">Apellidos</label>
+            <input type="text" id="apellidos" name="apellidos" placeholder="Apellidos completos" required />
+          </div>
 
-                        <div class="mb-3">
-                            <label for="direccion" class="form-label">Dirección de Residencia (Ej. Sogamoso, Paipa)</label>
-                            <input type="text" class="form-control" id="direccion" required placeholder="Dirección y ciudad">
-                        </div>
+          <div class="campo">
+            <label for="fechaNacimiento">Fecha de Nacimiento</label>
+            <input type="date" id="fechaNacimiento" name="fechaNacimiento" required />
+          </div>
 
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label for="telefono" class="form-label">Teléfono</label>
-                                <input type="tel" class="form-control" id="telefono" required placeholder="Número de contacto">
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label for="email" class="form-label">Correo Electrónico</label>
-                                <input type="email" class="form-control" id="email" required placeholder="correo@gmail.com">
-                            </div>
-                        </div>
+          <div class="campo full">
+            <label for="direccion">Dirección de Residencia (Ej. Sogamoso, Paipa, Duitama)</label>
+            <input type="text" id="direccion" name="direccion" placeholder="Dirección y municipio" required />
+          </div>
 
-                        <div class="d-flex justify-content-end gap-2 mt-3">
-                            <button type="reset" class="btn btn-secondary">Limpiar</button>
-                            <button type="submit" class="btn btn-primary">Guardar Asociado</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input type="text" id="telefono" name="telefono" placeholder="Número de contacto" required />
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo Electrónico</label>
+            <input type="email" id="correo" name="correo" placeholder="correo@ejemplo.com" required />
+          </div>
+
+          <div class="campo">
+            <label for="contraseña">Contraseña</label>
+            <input type="password" id="contraseña" name="contraseña" placeholder="Contraseña del asociado" required />
+          </div>
+
+          <div class="campo">
+            <label for="genero">Género</label>
+            <select id="genero" name="genero">
+              <option value="">Seleccione...</option>
+              <option value="Femenino">Femenino</option>
+              <option value="Masculino">Masculino</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
         </div>
-    </div>
 
+        <div class="acciones-form">
+          <button type="reset" class="btn-secundario" id="btnLimpiar">Limpiar</button>
+          <button type="submit" class="btn-primario">Guardar Asociado</button>
+        </div>
+        <p id="mensajeForm" class="mensaje-estado"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-titulo">
+        <h2>Directorio de Asociados</h2>
+        <span class="contador-pill" id="contadorAsociados">0 asociados</span>
+      </div>
+
+      <div class="barra-filtro">
+        <input
+          type="search"
+          id="filtroTexto"
+          placeholder="Filtrar por documento, nombre, apellido, correo o dirección..."
+        />
+        <select id="filtroGenero">
+          <option value="">Todos los géneros</option>
+          <option value="Femenino">Femenino</option>
+          <option value="Masculino">Masculino</option>
+          <option value="Otro">Otro</option>
+        </select>
+        <button type="button" class="btn-secundario" id="btnLimpiarFiltro">Limpiar filtro</button>
+      </div>
+
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Documento</th>
+              <th>Nombre Completo</th>
+              <th>Género</th>
+              <th>Dirección</th>
+              <th>Teléfono</th>
+              <th>Correo</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoAsociados">
+            <tr>
+              <td colspan="6" class="vacio">Cargando asociados...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const formAsociado = document.getElementById("formAsociado");
+    const mensajeForm = document.getElementById("mensajeForm");
+    const cuerpoAsociados = document.getElementById("cuerpoAsociados");
+    const contadorAsociados = document.getElementById("contadorAsociados");
+    const filtroTexto = document.getElementById("filtroTexto");
+    const filtroGenero = document.getElementById("filtroGenero");
+    const btnLimpiarFiltro = document.getElementById("btnLimpiarFiltro");
+
+    let asociadosCache = [];
+
+    function renderizarAsociados() {
+      const texto = filtroTexto.value.trim().toLowerCase();
+      const generoSel = filtroGenero.value.trim().toLowerCase();
+
+      const filtrados = asociadosCache.filter((item) => {
+        const doc = String(item.documento ?? "").toLowerCase();
+        const nombre = `${item.nombres ?? ""} ${item.apellidos ?? ""}`.toLowerCase();
+        const correo = String(item.correo ?? item.email ?? "").toLowerCase();
+        const dir = String(item.direccion ?? item.direccionResidencia ?? "").toLowerCase();
+        const gen = String(item.genero ?? "").toLowerCase();
+
+        const coincideTexto =
+          !texto ||
+          doc.includes(texto) ||
+          nombre.includes(texto) ||
+          correo.includes(texto) ||
+          dir.includes(texto);
+
+        const coincideGenero = !generoSel || gen === generoSel;
+        return coincideTexto && coincideGenero;
+      });
+
+      contadorAsociados.textContent = `${filtrados.length} ${filtrados.length === 1 ? "asociado" : "asociados"}`;
+
+      if (!filtrados.length) {
+        cuerpoAsociados.innerHTML = `<tr><td colspan="6" class="vacio">No hay asociados que coincidan con el filtro.</td></tr>`;
+        return;
+      }
+
+      cuerpoAsociados.innerHTML = filtrados
+        .map((a) => {
+          const nombreCompleto = `${a.nombres ?? ""} ${a.apellidos ?? ""}`.trim() || "—";
+          const dir = a.direccion ?? a.direccionResidencia ?? "—";
+          const correo = a.correo ?? a.email ?? "—";
+          const gen = a.genero ?? "—";
+          return `
+            <tr>
+              <td>${a.documento ?? ""}</td>
+              <td>${nombreCompleto}</td>
+              <td><span class="badge-genero">${gen}</span></td>
+              <td>${dir}</td>
+              <td>${a.telefono ?? "—"}</td>
+              <td>${correo}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    async function cargarAsociados() {
+      try {
+        const res = await fetch("../Modelo/listarAsociados.php", { credentials: "same-origin" });
+        const data = await res.json();
+        if (!res.ok || data.success === false) {
+          throw new Error(data.mensaje || "No se pudo cargar el listado de asociados");
+        }
+        asociadosCache = Array.isArray(data.asociados) ? data.asociados : Array.isArray(data) ? data : [];
+        renderizarAsociados();
+      } catch (err) {
+        cuerpoAsociados.innerHTML = `<tr><td colspan="6" class="vacio">${err.message}</td></tr>`;
+      }
+    }
+
+    formAsociado.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      mensajeForm.textContent = "";
+      mensajeForm.className = "mensaje-estado";
+
+      const valorDireccion = document.getElementById("direccion").value.trim();
+      const valorCorreo = document.getElementById("correo").value.trim();
+      const valorContrasena = document.getElementById("contraseña").value;
+      const partesDireccion = valorDireccion.split(/[\s,]+/).filter(Boolean);
+      const ciudadDetectada = partesDireccion.length ? partesDireccion[partesDireccion.length - 1] : "Duitama";
+
+      const payload = {
+        documento: document.getElementById("documento").value.trim(),
+        nombres: document.getElementById("nombres").value.trim(),
+        apellidos: document.getElementById("apellidos").value.trim(),
+        fechaNacimiento: document.getElementById("fechaNacimiento").value,
+        direccionResidencia: valorDireccion,
+        direccion: valorDireccion,
+        ciudad: ciudadDetectada,
+        telefono: document.getElementById("telefono").value.trim(),
+        correo: valorCorreo,
+        email: valorCorreo,
+        "contraseña": valorContrasena,
+        contrasena: valorContrasena,
+        password: valorContrasena,
+        clave: valorContrasena,
+        genero: document.getElementById("genero").value
+      };
+
+      try {
+        const res = await fetch("../Modelo/guardarAsociado.php", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || data.success === false) {
+          throw new Error(data.mensaje || "No se pudo guardar el asociado");
+        }
+        mensajeForm.textContent = data.mensaje || "Asociado guardado correctamente en mr_club1.";
+        mensajeForm.classList.add("ok");
+        formAsociado.reset();
+        await cargarAsociados();
+      } catch (err) {
+        mensajeForm.textContent = err.message;
+        mensajeForm.classList.add("error");
+      }
+    });
+
+    filtroTexto.addEventListener("input", renderizarAsociados);
+    filtroGenero.addEventListener("change", renderizarAsociados);
+    btnLimpiarFiltro.addEventListener("click", () => {
+      filtroTexto.value = "";
+      filtroGenero.value = "";
+      renderizarAsociados();
+    });
+
+    cargarAsociados();
+  </script>
 </body>
 </html>

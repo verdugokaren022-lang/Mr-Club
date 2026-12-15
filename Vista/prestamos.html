@@ -11,6 +11,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
+        :root {
+            --morado: #6a1b9a;
+            --morado-oscuro: #4a148c;
+            --fucsia: #d81b60;
+            --fucsia-claro: #fce4ec;
+            --lila-suave: #f8f3fc;
+            --texto: #23192d;
+            --muted: #6c5b7b;
+            --borde: #e5d4f0;
+            --blanco: #ffffff;
+            --sombra: 0 10px 28px rgba(74, 20, 140, 0.08);
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -19,59 +32,112 @@
         }
 
         body {
-            background-color: #f4f6f9;
-            color: #333;
-            padding: 2rem 1rem;
+            background: linear-gradient(180deg, #faf5fd 0%, #f3e8fa 100%);
+            color: var(--texto);
+            min-height: 100vh;
         }
 
-        .Contenedor-Formulario,
-        .card-panel {
-            max-width: 950px;
-            margin: 0 auto 1.5rem auto;
-            background: #ffffff;
-            padding: 2rem;
+        .header-bar {
+            background: linear-gradient(90deg, var(--morado-oscuro), var(--morado), var(--fucsia));
+            color: var(--blanco);
+            padding: 16px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 4px 16px rgba(74, 20, 140, 0.2);
+        }
+
+        .header-bar h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .btn-cerrar-sesion {
+            background: rgba(255, 255, 255, 0.16);
+            color: var(--blanco);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 8px 14px;
             border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-cerrar-sesion:hover {
+            background: var(--blanco);
+            color: var(--morado-oscuro);
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 28px auto;
+            padding: 0 20px 40px;
+        }
+
+        .card-panel {
+            background: var(--blanco);
+            border: 1px solid var(--borde);
+            border-top: 4px solid var(--fucsia);
+            padding: 24px 28px;
+            border-radius: 16px;
+            box-shadow: var(--sombra);
+            margin-bottom: 24px;
         }
 
         .card-panel h2 {
-            color: #1f2937;
-            margin-bottom: 1.2rem;
-            font-size: 1.3rem;
+            color: var(--morado-oscuro);
+            margin-bottom: 18px;
+            font-size: 1.2rem;
+            font-weight: 700;
         }
 
         .form-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1.2rem;
+            gap: 16px;
         }
 
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 0.4rem;
+            gap: 6px;
         }
 
         .form-group label {
             font-weight: 600;
-            font-size: 0.9rem;
-            color: #4b5563;
+            font-size: 0.88rem;
+            color: var(--morado-oscuro);
         }
 
         .form-group input,
         .form-group select {
-            padding: 0.65rem 0.8rem;
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
+            padding: 11px 14px;
+            border: 1.5px solid var(--borde);
+            border-radius: 10px;
             font-size: 0.95rem;
+            color: var(--texto);
+            background: var(--lila-suave);
             width: 100%;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
         }
 
         .form-group input:focus,
         .form-group select:focus {
             outline: none;
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+            background: var(--blanco);
+            border-color: var(--fucsia);
+            box-shadow: 0 0 0 3px rgba(216, 27, 96, 0.14);
         }
 
         .preview-box,
@@ -80,74 +146,88 @@
         }
 
         .preview-box {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 0.85rem 1rem;
+            background: var(--lila-suave);
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            padding: 12px 16px;
             display: flex;
             flex-wrap: wrap;
-            gap: 1.5rem;
+            gap: 20px;
             font-size: 0.95rem;
+            color: var(--morado-oscuro);
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
         }
 
         .btn-primary {
-            padding: 0.65rem 1.2rem;
+            padding: 11px 22px;
             border: none;
-            border-radius: 6px;
-            font-weight: 600;
+            border-radius: 10px;
+            font-weight: 700;
             cursor: pointer;
             font-size: 0.95rem;
-            background-color: #2563eb;
-            color: #ffffff;
+            background: linear-gradient(135deg, var(--morado), var(--fucsia));
+            color: var(--blanco);
+            box-shadow: 0 6px 16px rgba(216, 27, 96, 0.25);
+            transition: transform 0.15s ease, opacity 0.2s ease;
         }
 
         .btn-primary:hover {
-            background-color: #1d4ed8;
+            transform: translateY(-1px);
+            opacity: 0.96;
         }
 
         .table-responsive {
             overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--borde);
         }
 
         .data-table {
             width: 100%;
             border-collapse: collapse;
             text-align: left;
+            min-width: 680px;
         }
 
         .data-table th {
-            background-color: #f8fafc;
-            color: #475569;
+            background: linear-gradient(90deg, var(--morado-oscuro), var(--morado));
+            color: var(--blanco);
             font-weight: 600;
-            padding: 0.85rem;
-            border-bottom: 2px solid #e2e8f0;
+            padding: 12px 14px;
+            font-size: 0.9rem;
         }
 
         .data-table td {
-            padding: 0.85rem;
-            border-bottom: 1px solid #e2e8f0;
+            padding: 12px 14px;
+            border-bottom: 1px solid #f0e4f7;
+            font-size: 0.9rem;
         }
 
         .data-table tbody tr:hover {
-            background-color: #f1f5f9;
+            background-color: #fdf6ff;
         }
 
         .sin-datos {
             text-align: center;
-            color: #64748b;
+            color: var(--muted);
+            padding: 20px;
         }
 
         .badge {
             display: inline-block;
-            padding: 0.25rem 0.6rem;
+            padding: 4px 10px;
             border-radius: 999px;
             font-size: 0.8rem;
             font-weight: 600;
         }
 
         .badge-activo {
-            background: #dbeafe;
-            color: #1d4ed8;
+            background: var(--fucsia-claro);
+            color: var(--fucsia);
         }
 
         .badge-pagado {
@@ -157,14 +237,14 @@
 
         .acciones-solicitud {
             display: flex;
-            gap: 0.5rem;
+            gap: 8px;
         }
 
         .btn-aprobar,
         .btn-rechazar {
             border: none;
-            border-radius: 6px;
-            padding: 0.4rem 0.75rem;
+            border-radius: 8px;
+            padding: 6px 12px;
             font-weight: 600;
             cursor: pointer;
             font-size: 0.85rem;
@@ -277,7 +357,7 @@
         </section>
     </main>
 
-    <script src="../Controlador/prestamos.js?v=7"></script>
+    <script src="../Controlador/prestamos.js?v=9"></script>
 </body>
 
 </html>

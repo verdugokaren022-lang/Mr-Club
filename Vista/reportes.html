@@ -2,9 +2,228 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reportes y Consultas - CLUB ACERIAS</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
+    <style>
+        :root {
+            --morado: #6a1b9a;
+            --morado-oscuro: #4a148c;
+            --fucsia: #d81b60;
+            --fucsia-claro: #fce4ec;
+            --lila-suave: #f8f3fc;
+            --texto: #23192d;
+            --muted: #6c5b7b;
+            --borde: #e5d4f0;
+            --blanco: #ffffff;
+            --sombra: 0 10px 28px rgba(74, 20, 140, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, #faf5fd 0%, #f3e8fa 100%);
+            color: var(--texto);
+            min-height: 100vh;
+        }
+
+        .header-bar {
+            background: linear-gradient(90deg, var(--morado-oscuro), var(--morado), var(--fucsia));
+            color: var(--blanco);
+            padding: 16px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            box-shadow: 0 4px 16px rgba(74, 20, 140, 0.2);
+        }
+
+        .header-bar h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        .btn-cerrar-sesion {
+            background: rgba(255, 255, 255, 0.16);
+            color: var(--blanco);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 8px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-cerrar-sesion:hover {
+            background: var(--blanco);
+            color: var(--morado-oscuro);
+        }
+
+        .container {
+            max-width: 1060px;
+            margin: 28px auto;
+            padding: 0 20px 40px;
+        }
+
+        .card-panel {
+            background: var(--blanco);
+            border: 1px solid var(--borde);
+            border-top: 4px solid var(--fucsia);
+            border-radius: 16px;
+            padding: 24px 28px;
+            box-shadow: var(--sombra);
+            margin-bottom: 24px;
+        }
+
+        .card-panel h2 {
+            color: var(--morado-oscuro);
+            font-size: 1.18rem;
+            margin-bottom: 16px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            align-items: end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--morado-oscuro);
+        }
+
+        .form-group select,
+        .form-group input {
+            padding: 10px 12px;
+            border: 1.5px solid var(--borde);
+            border-radius: 10px;
+            background: var(--lila-suave);
+            color: var(--texto);
+            font-size: 0.95rem;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            background: var(--blanco);
+            border-color: var(--fucsia);
+        }
+
+        .acciones-grupo {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--morado), var(--fucsia));
+            color: var(--blanco);
+            border: none;
+            border-radius: 10px;
+            padding: 11px 18px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.92rem;
+            box-shadow: 0 6px 16px rgba(216, 27, 96, 0.25);
+        }
+
+        .btn-secundario {
+            background: var(--lila-suave);
+            color: var(--morado-oscuro);
+            border: 1.5px solid var(--borde);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 620px;
+        }
+
+        .data-table th {
+            background: linear-gradient(90deg, var(--morado-oscuro), var(--morado));
+            color: var(--blanco);
+            padding: 12px 14px;
+            font-size: 0.9rem;
+        }
+
+        .data-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #f0e4f7;
+            font-size: 0.9rem;
+        }
+
+        .data-table tbody tr:hover {
+            background: #fdf6ff;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .badge-warning {
+            background: var(--fucsia-claro);
+            color: var(--fucsia);
+        }
+
+        .badge-info {
+            background: #ede9fe;
+            color: var(--morado-oscuro);
+        }
+
+        @media print {
+            .header-bar .btn-cerrar-sesion,
+            .acciones-grupo {
+                display: none;
+            }
+            body {
+                background: #fff;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -12,68 +231,81 @@
         <h1>CLUB ACERIAS - Reportes y Consultas</h1>
         <div class="header-user">
             <span>admin</span>
-            <a href="PaginaPrincipal.html" class="btn-cerrar-sesion">
+            <a href="dashboard.html" class="btn-cerrar-sesion">
                 <i class="fa-solid fa-right-from-bracket"></i> Volver al Panel
             </a>
         </div>
     </header>
 
     <main class="container">
-        <!-- Panel de Reportes Rápidos -->
-        <div class="card-panel">
+        <section class="card-panel">
             <h2><i class="fa-solid fa-chart-pie"></i> Generación de Reportes</h2>
-            <div class="form-grid" style="margin-top: 15px;">
+            <div class="form-grid">
                 <div class="form-group">
-                    <label>Tipo de Reporte</label>
+                    <label for="selectReporte">Tipo de Reporte</label>
                     <select id="selectReporte">
-                        <option value="saldos">Saldos de Préstamos Pendientes</option>
+                        <option value="saldos">Saldos y Préstamos</option>
                         <option value="participacion">Estadísticas de Participación</option>
-                        <option value="asociados">Directorio de Asociados Activos</option>
+                        <option value="asociados">Directorio de Asociados</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Fecha Inicio</label>
-                    <input type="date">
+                    <label for="fechaInicio">Fecha Inicio</label>
+                    <input type="date" id="fechaInicio">
                 </div>
                 <div class="form-group">
-                    <label>Fecha Fin</label>
-                    <input type="date">
+                    <label for="fechaFin">Fecha Fin</label>
+                    <input type="date" id="fechaFin">
                 </div>
-                <div class="form-group" style="align-self: flex-end;">
-                    <button type="button" class="btn-primary"><i class="fa-solid fa-file-pdf"></i> Generar Reporte</button>
+                <div class="form-group">
+                    <div class="acciones-grupo">
+                        <button type="button" id="btnGenerarReporte" class="btn-primary">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i> Consultar
+                        </button>
+                        <button type="button" id="btnImprimirReporte" class="btn-secundario">
+                            <i class="fa-solid fa-print"></i> Imprimir / PDF
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- Resultados / Consultas -->
-        <div class="card-panel">
+        <section class="card-panel">
             <h2><i class="fa-solid fa-table"></i> Resumen de Consultas</h2>
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>Concepto</th>
-                        <th>Total Registros</th>
-                        <th>Monto Total ($)</th>
-                        <th>Estado General</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Préstamos Activos</td>
-                        <td>15 Préstamos</td>
-                        <td>$ 18.500.000</td>
-                        <td><span class="badge badge-success">Al día</span></td>
-                    </tr>
-                    <tr>
-                        <td>Asistencia a Eventos (Último Mes)</td>
-                        <td>8 Eventos</td>
-                        <td>N/A</td>
-                        <td><span class="badge badge-success">85% Participación</span></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Concepto</th>
+                            <th>Total Registros</th>
+                            <th>Monto Total ($)</th>
+                            <th>Estado General</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpoResumen"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card-panel">
+            <h2 id="tituloDetalle"><i class="fa-solid fa-list-check"></i> Detalle del Reporte</h2>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th id="col1">Nombre</th>
+                            <th id="col2">Fecha / Documento</th>
+                            <th id="col3">Detalle</th>
+                            <th id="col4">Referencia</th>
+                            <th id="col5">Valor ($)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpoDetalle"></tbody>
+                </table>
+            </div>
+        </section>
     </main>
+
+    <script src="../Controlador/reportes.js?v=2"></script>
 </body>
-<script src="../Controlador/reportes.js"></script>
 </html>

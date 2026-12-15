@@ -39,9 +39,9 @@ try {
     $apellidos = trim($entrada["apellidos"] ?? "");
     $email     = trim($entrada["email"] ?? "");
 
-    if ($nombres === "" || strlen($nombres) > 100 || $apellidos === "" || strlen($apellidos) > 100) {
+    if ($nombres === "" || strlen($nombres) > 50 || $apellidos === "" || strlen($apellidos) > 50) {
         http_response_code(400);
-        throw new Exception("Ingresa nombres y apellidos válidos");
+        throw new Exception("Ingresa nombres y apellidos válidos (máximo 50 caracteres)");
     }
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 100) {
         http_response_code(400);
@@ -57,7 +57,6 @@ try {
     echo json_encode(["success" => true, "mensaje" => "Perfil actualizado correctamente"]);
 
 } catch (PDOException $e) {
-    // 23000 = violación de restricción (por ejemplo, correo duplicado)
     if ($e->getCode() === "23000") {
         http_response_code(409);
         echo json_encode(["success" => false, "mensaje" => "Ese correo ya está en uso"]);

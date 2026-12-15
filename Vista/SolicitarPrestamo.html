@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Préstamo | MR CLUB</title>
+    <style>
+        :root {
+            --plum-dark: #43235c;
+            --plum-mid: #744499;
+            --fuchsia: #c026d3;
+            --fuchsia-dark: #9d174d;
+            --bg: #f6f2fa;
+            --card: #ffffff;
+            --line: #e2d6ef;
+            --ink: #291738;
+            --muted: #6b587d;
+            --ok-bg: #dcfce7;
+            --ok-ink: #166534;
+            --err-bg: #fee2e2;
+            --err-ink: #991b1b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+        }
+
+        .topbar {
+            background: linear-gradient(95deg, var(--plum-dark), var(--fuchsia-dark));
+            color: #ffffff;
+            padding: 16px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+
+        .btn-volver {
+            text-decoration: none;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .container {
+            width: min(980px, 92%);
+            margin: 28px auto 56px;
+            display: grid;
+            gap: 22px;
+        }
+
+        #mensajeSolicitud {
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        #mensajeSolicitud:empty {
+            display: none;
+        }
+
+        .alerta-ok {
+            background: var(--ok-bg);
+            color: var(--ok-ink);
+            border: 1px solid #86efac;
+        }
+
+        .alerta-err {
+            background: var(--err-bg);
+            color: var(--err-ink);
+            border: 1px solid #fca5a5;
+        }
+
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-top: 4px solid var(--fuchsia);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 8px 22px rgba(67, 35, 92, 0.08);
+        }
+
+        .panel h2 {
+            margin: 0 0 6px;
+            font-size: 1.2rem;
+            color: var(--plum-dark);
+        }
+
+        .subtexto {
+            margin: 0 0 18px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .campo {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            font: inherit;
+            color: var(--ink);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--fuchsia);
+            box-shadow: 0 0 0 3px rgba(192, 38, 211, 0.14);
+        }
+
+        .sim-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 10px 0 18px;
+        }
+
+        .sim-box {
+            background: #faf5ff;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .sim-box span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .sim-box strong {
+            font-size: 1.05rem;
+            color: var(--plum-dark);
+        }
+
+        .btn-enviar {
+            background: var(--fuchsia);
+            color: #ffffff;
+            border: 0;
+            border-radius: 8px;
+            padding: 11px 20px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-enviar:hover {
+            background: var(--fuchsia-dark);
+        }
+
+        .tabla-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+        }
+
+        th,
+        td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--line);
+        }
+
+        th {
+            background: var(--plum-dark);
+            color: #ffffff;
+        }
+
+        @media (max-width: 740px) {
+            .grid-2,
+            .sim-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <h1>MR CLUB — Solicitar Préstamo</h1>
+        <a class="btn-volver" href="dashboard.html">← Volver al Panel</a>
+    </header>
+
+    <main class="container">
+        <div id="mensajeSolicitud" role="alert"></div>
+
+        <section class="panel" aria-label="Simulador y solicitud de préstamo">
+            <h2>Simula y solicita tu préstamo</h2>
+            <p class="subtexto">Límite de hasta 3 préstamos y tope acumulado de $80.000.000 por asociado.</p>
+
+            <form id="formSolicitarPrestamo" novalidate>
+                <div class="grid-2">
+                    <div class="campo">
+                        <label for="valorSolicitado">Valor del préstamo ($)</label>
+                        <input type="number" id="valorSolicitado" name="valorSolicitado" min="100000" max="80000000" step="1000" required placeholder="Ej. 2000000">
+                    </div>
+
+                    <div class="campo">
+                        <label for="cuotasSolicitadas">Número de cuotas (meses)</label>
+                        <input type="number" id="cuotasSolicitadas" name="numeroCuotas" min="1" max="36" required placeholder="Ej. 12">
+                    </div>
+                </div>
+
+                <div class="sim-grid">
+                    <div class="sim-box">
+                        <span>Cuota mensual estimada</span>
+                        <strong id="simCuota">$ 0</strong>
+                    </div>
+                    <div class="sim-box">
+                        <span>Interés total estimado</span>
+                        <strong id="simInteres">$ 0</strong>
+                    </div>
+                    <div class="sim-box">
+                        <span>Total a pagar estimado</span>
+                        <strong id="simTotal">$ 0</strong>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-enviar">Solicitar préstamo</button>
+            </form>
+        </section>
+
+        <section class="panel" aria-label="Mis solicitudes">
+            <h2>Mis solicitudes</h2>
+            <div class="tabla-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Valor</th>
+                            <th>Cuotas</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaMisSolicitudes">
+                        <tr><td colspan="4">Cargando solicitudes...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="../Controlador/SolicitarPrestamo.js"></script>
+</body>
+
+</html>

@@ -36,7 +36,7 @@ class Pagos {
         return $consulta->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function registrarPago($documento, $idPrestamo, $valorCuota) {
+    public function registrarPago($documento, $idPrestamo, $valorCuota, $fechaPago = null) {
         $sqlVerificar = "SELECT pr.idPrestamo, pr.valorPrestamo, pr.tasaInteres,
                                 COALESCE(SUM(p.valorCuota), 0) AS totalAbonado
                          FROM prestamos pr
@@ -65,11 +65,16 @@ class Pagos {
             throw new Exception("El abono supera el saldo pendiente de $" . number_format($saldoPendiente, 0, ',', '.'));
         }
 
+        $fechaValida = ($fechaPago && preg_match('/^\d{4}-\d{2}-\d{2}$/', $fechaPago))
+            ? $fechaPago
+            : date("Y-m-d");
+
         $sqlInsert = "INSERT INTO pagos_cuotas (valorCuota, fechaPago, idPrestamo)
-                      VALUES (:valorCuota, CURDATE(), :idPrestamo)";
+                      VALUES (:valorCuota, :fechaPago, :idPrestamo)";
         $insert = $this->conexion->prepare($sqlInsert);
         return $insert->execute([
             ":valorCuota" => $valorCuota,
+            ":fechaPago"  => $fechaValida,
             ":idPrestamo" => $idPrestamo
         ]);
     }

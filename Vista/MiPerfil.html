@@ -7,11 +7,17 @@
     <title>Mi Perfil | MR CLUB</title>
     <style>
         :root {
-            --navy: #c0a6cf;
-            --gold: #d22ce1;
-            --cream: #f6f3ec;
+            --purple-dark: #4a2c63;
+            --purple-mid: #7e4fa3;
+            --purple-soft: #f3e8ff;
+            --accent: #c026d3;
+            --accent-hover: #a21caf;
+            --gold: #fde047;
+            --cream: #f7f4fb;
             --white: #ffffff;
-            --text: #58386d;
+            --text: #2e1b3e;
+            --muted: #6b5b7b;
+            --border: #dfd5ea;
         }
 
         * {
@@ -30,9 +36,10 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 18px 6%;
+            padding: 16px 6%;
             color: var(--white);
-            background: var(--navy);
+            background: linear-gradient(90deg, var(--purple-dark), var(--purple-mid));
+            box-shadow: 0 4px 14px rgba(74, 44, 99, 0.16);
         }
 
         .brand {
@@ -47,20 +54,64 @@
             color: var(--gold);
         }
 
-        main {
-            width: min(900px, 88%);
-            margin: 48px auto;
+        .header-tag {
+            font-size: 0.9rem;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
         }
 
-        h1 {
-            margin-top: 0;
-            color: var(--navy);
+        main {
+            width: min(1040px, 90%);
+            margin: 34px auto 56px;
+        }
+
+        .page-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .page-title h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            color: var(--purple-dark);
+        }
+
+        .page-title p {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            background: var(--white);
+            color: var(--purple-dark);
+            border: 1px solid var(--border);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(74, 44, 99, 0.06);
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-back:hover {
+            background: var(--purple-soft);
+            transform: translateY(-1px);
         }
 
         #mensaje {
-            margin-bottom: 16px;
-            padding: 10px 14px;
-            border-radius: 6px;
+            margin-bottom: 18px;
+            padding: 12px 16px;
+            border-radius: 8px;
             font-weight: 600;
         }
 
@@ -80,87 +131,212 @@
             border: 1px solid #fca5a5;
         }
 
-        .profile-card {
+        .profile-layout {
             display: grid;
-            grid-template-columns: 220px 1fr;
-            gap: 32px;
-            padding: 32px;
+            grid-template-columns: 300px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* Tarjetica de resumen izquierda */
+        .summary-card {
             background: var(--white);
-            border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(11, 29, 51, 0.08);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 12px 28px rgba(74, 44, 99, 0.1);
+            text-align: center;
+        }
+
+        .summary-banner {
+            height: 88px;
+            background: linear-gradient(135deg, var(--purple-dark), var(--accent));
         }
 
         .avatar {
             display: grid;
             place-items: center;
-            width: 180px;
-            height: 180px;
-            margin: auto;
-            border: 6px solid var(--cream);
+            width: 104px;
+            height: 104px;
+            margin: -52px auto 12px;
+            border: 4px solid var(--white);
             border-radius: 50%;
-            color: var(--navy);
-            background: var(--gold);
-            font-size: 4rem;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--purple-mid), var(--accent));
+            font-size: 2.4rem;
+            font-weight: 700;
+            box-shadow: 0 8px 18px rgba(192, 38, 211, 0.28);
+        }
+
+        .summary-body {
+            padding: 0 22px 24px;
+        }
+
+        .summary-name {
+            margin: 0;
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--purple-dark);
+        }
+
+        .summary-email {
+            margin: 4px 0 12px;
+            font-size: 0.88rem;
+            color: var(--muted);
+            word-break: break-word;
+        }
+
+        .role-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: var(--purple-soft);
+            color: var(--purple-dark);
+            border: 1px solid #e9d5ff;
+            font-size: 0.82rem;
             font-weight: 700;
         }
 
+        .summary-meta {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            display: grid;
+            gap: 10px;
+            font-size: 0.86rem;
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .meta-row span:first-child {
+            color: var(--muted);
+        }
+
+        .meta-value {
+            font-weight: 700;
+            color: var(--purple-dark);
+        }
+
+        .status-active {
+            color: #15803d;
+            font-weight: 700;
+        }
+
+        /* Tarjeta derecha de información personal */
+        .form-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 28px;
+            border: 1px solid var(--border);
+            box-shadow: 0 12px 28px rgba(74, 44, 99, 0.1);
+        }
+
+        .section-title {
+            margin: 0 0 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 1.15rem;
+            color: var(--purple-dark);
+        }
+
+        .field-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
         .field {
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         label {
             display: block;
-            margin-bottom: 7px;
-            color: var(--navy);
-            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: var(--purple-dark);
+            font-size: 0.88rem;
             font-weight: 700;
         }
 
         input {
             width: 100%;
-            padding: 11px 12px;
-            border: 1px solid #ccd3da;
-            border-radius: 6px;
+            padding: 11px 13px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
             font: inherit;
+            color: var(--text);
+            background: var(--white);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(192, 38, 211, 0.14);
         }
 
         input[readonly] {
-            background-color: #f3f4f6;
-            color: #555;
+            background-color: #f4f1f8;
+            color: var(--muted);
+            cursor: not-allowed;
+        }
+
+        .hint {
+            display: block;
+            margin-top: 4px;
+            font-size: 0.78rem;
+            color: var(--muted);
         }
 
         .actions {
             display: flex;
             justify-content: flex-end;
             gap: 10px;
-            margin-top: 24px;
+            margin-top: 22px;
         }
 
-        button,
-        a.secondary {
+        .btn-reset {
             padding: 11px 18px;
-            border: 0;
-            border-radius: 6px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
             cursor: pointer;
             font-weight: 700;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+            font-size: 0.92rem;
+            color: var(--purple-dark);
+            background: var(--cream);
+            transition: background 0.2s ease;
         }
 
-        .primary {
-            color: var(--navy);
-            background: var(--gold);
+        .btn-reset:hover {
+            background: var(--purple-soft);
         }
 
-        .secondary {
-            color: var(--navy);
-            background: #e8edf2;
+        .btn-save {
+            padding: 11px 22px;
+            border: 0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--white);
+            background: var(--accent);
+            box-shadow: 0 4px 12px rgba(192, 38, 211, 0.25);
+            transition: background 0.2s ease, transform 0.15s ease;
         }
 
-        @media (max-width: 680px) {
-            .profile-card {
+        .btn-save:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 780px) {
+            .profile-layout,
+            .field-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -168,9 +344,11 @@
                 flex-direction: column-reverse;
             }
 
-            button,
-            a.secondary {
+            .btn-back,
+            .btn-reset,
+            .btn-save {
                 width: 100%;
+                justify-content: center;
             }
         }
     </style>
@@ -179,43 +357,78 @@
 <body>
     <header>
         <a class="brand" href="dashboard.html" aria-label="MR CLUB - Inicio"><span>MR</span> CLUB</a>
-        <span>Mi cuenta</span>
+        <span class="header-tag">Mi cuenta</span>
     </header>
 
     <main>
-        <h1>Mi Perfil</h1>
+        <div class="page-top">
+            <div class="page-title">
+                <h1>Mi Perfil</h1>
+                <p>Administra tu información personal y mantén tus datos de contacto actualizados.</p>
+            </div>
+            <a class="btn-back" href="dashboard.html">← Volver al panel</a>
+        </div>
+
         <div id="mensaje" role="alert"></div>
 
-        <form id="formPerfil" class="profile-card">
-            <div id="avatarInicial" class="avatar" aria-label="Inicial del usuario">M</div>
+        <div class="profile-layout">
+            <aside class="summary-card" aria-label="Resumen del asociado">
+                <div class="summary-banner"></div>
+                <div id="avatarInicial" class="avatar" aria-label="Inicial del usuario">M</div>
+                <div class="summary-body">
+                    <h2 id="resumenNombre" class="summary-name">Asociado</h2>
+                    <p id="resumenEmail" class="summary-email">correo@ejemplo.com</p>
+                    <span class="role-pill">Asociado</span>
 
-            <div>
+                    <div class="summary-meta">
+                        <div class="meta-row">
+                            <span>Documento</span>
+                            <span id="resumenDocumento" class="meta-value">-</span>
+                        </div>
+                        <div class="meta-row">
+                            <span>Estado de cuenta</span>
+                            <span class="status-active">Activa</span>
+                        </div>
+                        <div class="meta-row">
+                            <span>Cupo préstamos</span>
+                            <span class="meta-value">Hasta 3 ($80M)</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <form id="formPerfil" class="form-card">
+                <h2 class="section-title">Información personal</h2>
+
                 <div class="field">
-                    <label for="documento">Documento</label>
+                    <label for="documento">Documento de identidad</label>
                     <input id="documento" name="documento" type="text" readonly>
+                    <span class="hint">No Puedes Modificar Tu Documento.</span>
                 </div>
 
-                <div class="field">
-                    <label for="nombres">Nombres</label>
-                    <input id="nombres" name="nombres" type="text" required>
-                </div>
+                <div class="field-grid">
+                    <div class="field">
+                        <label for="nombres">Nombres</label>
+                        <input id="nombres" name="nombres" type="text" maxlength="50" required>
+                    </div>
 
-                <div class="field">
-                    <label for="apellidos">Apellidos</label>
-                    <input id="apellidos" name="apellidos" type="text" required>
+                    <div class="field">
+                        <label for="apellidos">Apellidos</label>
+                        <input id="apellidos" name="apellidos" type="text" maxlength="50" required>
+                    </div>
                 </div>
 
                 <div class="field">
                     <label for="email">Correo electrónico</label>
-                    <input id="email" name="email" type="email" required>
+                    <input id="email" name="email" type="email" maxlength="100" required>
                 </div>
 
                 <div class="actions">
-                    <a class="secondary" href="dashboard.html">Volver Al Panel</a>
-                    <button class="primary" type="submit">Guardar cambios</button>
+                    <button id="btnRestablecer" class="btn-reset" type="button">Restablecer</button>
+                    <button class="btn-save" type="submit">Guardar cambios</button>
                 </div>
-            </div>
-        </form>
+            </form>
+        </div>
     </main>
 
     <script src="../Controlador/MiPerfil.js"></script>

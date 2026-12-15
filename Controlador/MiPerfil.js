@@ -1,5 +1,6 @@
 const formPerfil = document.getElementById("formPerfil");
 const mensaje = document.getElementById("mensaje");
+const btnRestablecer = document.getElementById("btnRestablecer");
 
 function mostrarMensaje(texto, tipo = "success") {
     if (!mensaje) return;
@@ -25,7 +26,14 @@ async function solicitarApi(metodo, datos = null) {
         throw new Error("Sesión no iniciada");
     }
 
-    const resultado = await respuesta.json();
+    const textoRespuesta = await respuesta.text();
+    let resultado;
+
+    try {
+        resultado = JSON.parse(textoRespuesta);
+    } catch {
+        throw new Error(`Respuesta inválida del servidor (${respuesta.status}): ${textoRespuesta.slice(0, 120)}`);
+    }
 
     if (!respuesta.ok || !resultado.success) {
         throw new Error(resultado.mensaje || "Error en la solicitud");
@@ -48,9 +56,25 @@ async function cargarPerfil() {
         if (avatar && perfil.nombres) {
             avatar.textContent = perfil.nombres.trim().charAt(0).toUpperCase();
         }
+
+        const nombreCompleto = `${perfil.nombres ?? ""} ${perfil.apellidos ?? ""}`.trim();
+        const resumenNombre = document.getElementById("resumenNombre");
+        const resumenEmail = document.getElementById("resumenEmail");
+        const resumenDocumento = document.getElementById("resumenDocumento");
+
+        if (resumenNombre) resumenNombre.textContent = nombreCompleto || "Asociado";
+        if (resumenEmail) resumenEmail.textContent = perfil.email ?? "";
+        if (resumenDocumento) resumenDocumento.textContent = perfil.documento ?? "-";
     } catch (error) {
         mostrarMensaje(error.message, "danger");
     }
+}
+
+if (btnRestablecer) {
+    btnRestablecer.addEventListener("click", () => {
+        if (mensaje) mensaje.textContent = "";
+        cargarPerfil();
+    });
 }
 
 if (formPerfil) {

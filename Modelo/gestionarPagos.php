@@ -38,6 +38,7 @@ try {
 
     $idPrestamo = filter_var($entrada["idPrestamo"] ?? null, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
     $valorCuota = $entrada["valorCuota"] ?? null;
+    $fechaPago  = trim($entrada["fechaPago"] ?? date("Y-m-d"));
 
     if ($idPrestamo === false) {
         http_response_code(400);
@@ -47,8 +48,12 @@ try {
         http_response_code(400);
         throw new Exception("Ingresa un valor de cuota válido mayor a 0");
     }
+    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $fechaPago)) {
+        http_response_code(400);
+        throw new Exception("Fecha de pago inválida");
+    }
 
-    $pagos->registrarPago($documento, $idPrestamo, (float) $valorCuota);
+    $pagos->registrarPago($documento, $idPrestamo, (float) $valorCuota, $fechaPago);
 
     http_response_code(201);
     echo json_encode([
